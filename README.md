@@ -30,29 +30,17 @@
 
 ---
 
-## Installation
+##Project Structure 
 
-### Option A: Front-End Only (Static / GitHub Pages)
-No build tools or dependencies are required to run the interactive client portal:
-
-```bash
-**Full-Stack Local Setup (XAMPP + PHP + MySQL)
-Clone into your XAMPP htdocs directory:
-
-Bash
-cd C:\xampp\htdocs
-git clone [https://github.com/kbshankar-78/College-Food-Court-Management-.git](https://github.com/kbshankar-78/College-Food-Court-Management-.git) bytesandbites
-Start Apache and MySQL from the XAMPP Control Panel.
-
-Import the Database Schema & Seed Data:
-
-Open http://localhost/phpmyadmin in your browser.
-
-Run sql/schema.sql to create the rit_canteen database and tables (hotels, menu_items, orders, settlements).
-
-Run sql/seed_data.sql to populate the initial campus outlets and menu items.
-
-Launch the Application:
-Navigate to http://localhost/bytesandbites/index.html.**
-git clone [https://github.com/kbshankar-78/College-Food-Court-Management-.git](https://github.com/kbshankar-78/College-Food-Court-Management-.git)
-cd College-Food-Court-Management-
+* **├── index.html                 # Campus Food Court landing page
+├── login.html & login.js      # Domain-aware unified authentication
+├── portal.html                # Integrated portal with top-right panel switcher
+├── assets/
+│   ├── css/styles.css         # Unified theme and responsive layout
+│   └── js/                    # Synchronized store, student, hotel, and admin logic
+├── admin/                     # Standalone Quick Pickup Admin dashboards & ledgers
+├── hotel/                     # Standalone Hotel Kitchen live order display
+├── api/                       # PHP REST endpoints (auth, orders, menu, settlements)
+├── sql/                       # MySQL schema and seed data (rit_canteen)
+├── Canteen/                   # Outlet branding and hero graphics
+└── ish photography/           # Menu dish photography assets
