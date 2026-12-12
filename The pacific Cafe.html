@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The pacific Cafe - Bytes and bites</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="login.js"></script>
+  <script src="cart.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="logo" onclick="window.location.href='index.html'">
+      <img src="Canteen/logo.jpg" alt="Bytes and bites Logo">
+      <h1>Bytes and bites</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#top-rated-section">Top Rated</a></li>
+        <li><a href="index.html#featured-section">Restaurants</a></li>
+        <li>
+          <button class="cart-nav-btn" onclick="openCartDrawer()">
+            <i class="fas fa-shopping-cart"></i> Cart <span class="cart-badge">0</span>
+          </button>
+        </li>
+        <li class="profile-menu-wrapper">
+          <button type="button" class="chrome-profile-btn" onclick="toggleProfilePopover(event)" title="Account, Student Offers & Orders">
+            <i class="fas fa-user"></i>
+            <span class="status-dot" id="profile-status-dot"></span>
+          </button>
+          <div class="profile-popover" id="chrome-profile-popover"></div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="restaurant-header" style="background-image: url('ish photography/The Pacific Cafe.jpg');">
+    <div class="restaurant-header-content">
+      <h1>The pacific Cafe</h1>
+      <div class="restaurant-meta">
+        <div class="restaurant-rating">
+          <div class="stars">★★★★<span class="empty-star">☆</span></div>
+          <span>(142 reviews)</span>
+        </div>
+        <div class="restaurant-address">
+          <i class="fas fa-map-marker-alt"></i> Canteen
+        </div>
+        <div class="restaurant-hours">
+          <i class="far fa-clock"></i> Open 9:00 AM - 03:00 PM
+        </div>
+      </div>
+      <p>Relaxing atmosphere with specialty coffees and freshly baked pastries</p>
+    </div>
+  </section>
+
+  <section class="menu-container">
+    <div class="menu-categories">
+      <button class="category-button active">All</button>
+    </div>
+
+    <div class="menu-items">
+
+      <div class="menu-item" data-item-name="Egg Puff">
+        <div class="menu-item-image" onclick="openFoodModal(this.closest('.menu-item'))">
+          <img src="Canteen/The Pacific Cafe/Egg Puff.jpg" alt="Egg Puff">
+        </div>
+        <div class="menu-item-info">
+          <h3 onclick="openFoodModal(this.closest('.menu-item'))">Egg Puff</h3>
+          <div class="menu-item-rating">★★★★★</div>
+          <div class="menu-item-price">₹25</div>
+          <div class="menu-item-actions">
+            <button type="button" class="btn-add-cart" onclick="addToCart('Egg Puff', 25, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Egg Puff.jpg', false)">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+            <button type="button" class="btn-order-now" onclick="orderNowDirect('Egg Puff', 25, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Egg Puff.jpg')">
+              <i class="fas fa-bolt"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-item-name="Cold Coffee">
+        <div class="menu-item-image" onclick="openFoodModal(this.closest('.menu-item'))">
+          <img src="Canteen/The Pacific Cafe/Cold Coffee.jpeg" alt="Cold Coffee">
+        </div>
+        <div class="menu-item-info">
+          <h3 onclick="openFoodModal(this.closest('.menu-item'))">Cold Coffee</h3>
+          <div class="menu-item-rating">★★★★★</div>
+          <div class="menu-item-price">₹45</div>
+          <div class="menu-item-actions">
+            <button type="button" class="btn-add-cart" onclick="addToCart('Cold Coffee', 45, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Cold Coffee.jpeg', false)">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+            <button type="button" class="btn-order-now" onclick="orderNowDirect('Cold Coffee', 45, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Cold Coffee.jpeg')">
+              <i class="fas fa-bolt"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-item-name="Badam Milk">
+        <div class="menu-item-image" onclick="openFoodModal(this.closest('.menu-item'))">
+          <img src="Canteen/The Pacific Cafe/Badam Milk.jpeg" alt="Badam Milk">
+        </div>
+        <div class="menu-item-info">
+          <h3 onclick="openFoodModal(this.closest('.menu-item'))">Badam Milk</h3>
+          <div class="menu-item-rating">★★★★★</div>
+          <div class="menu-item-price">₹35</div>
+          <div class="menu-item-actions">
+            <button type="button" class="btn-add-cart" onclick="addToCart('Badam Milk', 35, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Badam Milk.jpeg', false)">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+            <button type="button" class="btn-order-now" onclick="orderNowDirect('Badam Milk', 35, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Badam Milk.jpeg')">
+              <i class="fas fa-bolt"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-item-name="Rose Milk">
+        <div class="menu-item-image" onclick="openFoodModal(this.closest('.menu-item'))">
+          <img src="Canteen/The Pacific Cafe/Rose Milk.jpeg" alt="Rose Milk">
+        </div>
+        <div class="menu-item-info">
+          <h3 onclick="openFoodModal(this.closest('.menu-item'))">Rose Milk</h3>
+          <div class="menu-item-rating">★★★★☆</div>
+          <div class="menu-item-price">₹30</div>
+          <div class="menu-item-actions">
+            <button type="button" class="btn-add-cart" onclick="addToCart('Rose Milk', 30, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Rose Milk.jpeg', false)">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+            <button type="button" class="btn-order-now" onclick="orderNowDirect('Rose Milk', 30, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Rose Milk.jpeg')">
+              <i class="fas fa-bolt"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-item-name="Maa">
+        <div class="menu-item-image" onclick="openFoodModal(this.closest('.menu-item'))">
+          <img src="Canteen/The Pacific Cafe/Maa.jpeg" alt="Maa">
+        </div>
+        <div class="menu-item-info">
+          <h3 onclick="openFoodModal(this.closest('.menu-item'))">Maa</h3>
+          <div class="menu-item-rating">★★★★☆</div>
+          <div class="menu-item-price">₹20</div>
+          <div class="menu-item-actions">
+            <button type="button" class="btn-add-cart" onclick="addToCart('Maa', 20, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Maa.jpeg', false)">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+            <button type="button" class="btn-order-now" onclick="orderNowDirect('Maa', 20, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Maa.jpeg')">
+              <i class="fas fa-bolt"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-item-name="Sip up">
+        <div class="menu-item-image" onclick="openFoodModal(this.closest('.menu-item'))">
+          <img src="Canteen/The Pacific Cafe/Sip up.jpeg" alt="Sip up">
+        </div>
+        <div class="menu-item-info">
+          <h3 onclick="openFoodModal(this.closest('.menu-item'))">Sip up</h3>
+          <div class="menu-item-rating">★★★★☆</div>
+          <div class="menu-item-price">₹15</div>
+          <div class="menu-item-actions">
+            <button type="button" class="btn-add-cart" onclick="addToCart('Sip up', 15, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Sip up.jpeg', false)">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+            <button type="button" class="btn-order-now" onclick="orderNowDirect('Sip up', 15, 'The pacific Cafe', 'Canteen/The Pacific Cafe/Sip up.jpeg')">
+              <i class="fas fa-bolt"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="modal" id="food-modal">
+    <div class="modal-content">
+      <span class="close-btn" id="close-modal">&times;</span>
+      <div class="food-detail">
+        <div class="food-detail-header">
+          <img src="Canteen/logo.jpg" alt="Food" class="food-detail-image">
+          <div class="food-detail-rating"><span class="stars">★★★★★</span></div>
+        </div>
+        <div class="food-detail-info">
+          <h2 id="modal-food-title">Food Name</h2>
+          <div class="food-detail-meta"><div class="food-price" id="modal-food-price">₹0</div></div>
+          <p class="food-description" id="modal-food-desc">Delicious food description.</p>
+          <div class="modal-order-bar">
+            <button type="button" id="modal-add-cart-btn" class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button type="button" id="modal-order-now-btn" class="btn-order-now"><i class="fas fa-bolt"></i> Order Now & Pay</button>
+          </div>
+        </div>
+        <div class="rating-form">
+          <h3>Rate This Item</h3>
+          <form id="review-form">
+            <div class="star-input">
+              <input type="radio" id="star5" name="rating" value="5" checked><label for="star5">★</label>
+              <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+              <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+              <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+              <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+            </div>
+            <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" required></div>
+            <div class="form-group"><label for="description">Description (Optional)</label><input type="text" id="description"></div>
+            <div class="form-group"><label for="comment">Comment (Optional)</label><textarea id="comment" rows="3"></textarea></div>
+            <button type="submit" class="submit-rating">Submit Review</button>
+          </form>
+        </div>
+        <div class="comments-section">
+          <h3>Reviews <span class="toggle-comments" id="toggle-comments">View All Reviews</span></h3>
+          <div class="top-comment">
+            <div class="comment-header"><span class="comment-author">Jennifer Brown</span><span class="comment-rating">★★★★★</span></div>
+            <p class="comment-text">"Warm, crispy layers with a well-spiced masala filling. Pairs great with Cold Coffee!"</p>
+          </div>
+          <div class="all-comments" id="all-comments"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="Canteen/logo.jpg" alt="Bytes and bites Logo">
+        <p>Bytes and bites</p>
+        <small>RIT Canteen Digital Ordering</small>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#top-rated-section">Top Rated</a></li>
+          <li><a href="index.html#featured-section">Restaurants</a></li>
+          <li><a href="admin/login.html">Admin Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Subscribe for the latest Bytes and bites</p>
+        <form onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="email" placeholder="Your email address">
+          <button type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2026 Bytes and bites &bull; RIT Canteen. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const HOTEL_NAME = 'The pacific Cafe';
+    const descriptions = {
+      'Egg Puff': 'Golden, flaky puff pastry stuffed with spiced masala boiled egg.',
+      'Cold Coffee': 'Chilled, creamy blended coffee topped with rich froth.',
+      'Badam Milk': 'Chilled saffron and almond infused milk garnished with crunchy nuts.',
+      'Rose Milk': 'Refreshing chilled milk sweetened with fragrant rose syrup.',
+      'Maa': 'Chilled mango fruit drink for a quick midday refreshment.',
+      'Sip up': 'Chilled fruity ice pop treat to beat the afternoon heat.'
+    };
+
+    let currentModalItem = { name: '', price: 0, image: '' };
+
+    function openFoodModal(cardEl) {
+      const modal = document.getElementById('food-modal');
+      const itemName = cardEl.querySelector('h3').innerText.trim();
+      const itemPriceText = cardEl.querySelector('.menu-item-price').innerText.trim();
+      const itemPrice = parseFloat(itemPriceText.replace(/[^0-9.]/g, '')) || 0;
+      const itemRating = cardEl.querySelector('.menu-item-rating').innerHTML;
+      const itemImage = cardEl.querySelector('img').getAttribute('src');
+
+      currentModalItem = { name: itemName, price: itemPrice, image: itemImage };
+      document.getElementById('modal-food-title').innerText = itemName;
+      document.getElementById('modal-food-price').innerText = itemPriceText;
+      document.querySelector('.food-detail-rating .stars').innerHTML = itemRating;
+      document.querySelector('.food-detail-image').src = itemImage;
+      document.getElementById('modal-food-desc').innerText = descriptions[itemName] || `A delicious menu item from ${HOTEL_NAME}.`;
+
+      document.getElementById('modal-add-cart-btn').onclick = () => {
+        addToCart(currentModalItem.name, currentModalItem.price, HOTEL_NAME, currentModalItem.image, false);
+      };
+      document.getElementById('modal-order-now-btn').onclick = () => {
+        modal.style.display = 'none';
+        orderNowDirect(currentModalItem.name, currentModalItem.price, HOTEL_NAME, currentModalItem.image);
+      };
+      modal.style.display = 'block';
+    }
+
+    document.getElementById('close-modal').addEventListener('click', () => {
+      document.getElementById('food-modal').style.display = 'none';
+    });
+    window.addEventListener('click', (event) => {
+      const modal = document.getElementById('food-modal');
+      if (event.target === modal) modal.style.display = 'none';
+    });
+    document.getElementById('toggle-comments').addEventListener('click', function() {
+      const commentsSection = document.getElementById('all-comments');
+      if (commentsSection.style.display === 'block') {
+        commentsSection.style.display = 'none';
+        this.innerText = 'View All Reviews';
+      } else {
+        commentsSection.style.display = 'block';
+        this.innerText = 'Hide Reviews';
+      }
+    });
+    document.getElementById('review-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const reviewerName = document.getElementById('name').value.trim();
+      const shortDesc = document.getElementById('description').value.trim();
+      const commentText = document.getElementById('comment').value.trim();
+      const ratingVal = document.querySelector('input[name="rating"]:checked')?.value || 5;
+      try {
+        await fetch('api/reviews.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ hotel_name: HOTEL_NAME, item_name: currentModalItem.name, reviewer_name: reviewerName, rating: ratingVal, short_desc: shortDesc, comment: commentText })
+        });
+      } catch (err) {}
+      const starsStr = '★'.repeat(ratingVal) + '☆'.repeat(5 - ratingVal);
+      document.getElementById('all-comments').insertAdjacentHTML('afterbegin', `<div class="comment"><div class="comment-header"><span class="comment-author">${reviewerName}</span><span class="comment-rating">${starsStr}</span></div><p class="comment-text">"${commentText || shortDesc || 'Great!'}"</p></div>`);
+      document.getElementById('all-comments').style.display = 'block';
+      document.getElementById('toggle-comments').innerText = 'Hide Reviews';
+      this.reset();
+      alert('Thank you! Your review has been posted.');
+    });
+  </script>
+</body>
+</html>

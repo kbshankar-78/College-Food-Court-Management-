@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Bytes and bites | RIT Canteen Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="login.js"></script>
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --primary-dark: #ee5253;
+      --dark: #1e272e;
+      --charcoal: #2f3542;
+      --white: #ffffff;
+      --muted: #747d8c;
+      --border: #dfe4ea;
+      --success: #2ed573;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(20, 26, 33, 0.78) 0%, rgba(30, 39, 46, 0.85) 100%),
+        url('Canteen/Canteen photo 4.jpeg') center/cover no-repeat fixed,
+        url('ish photography/Canteen photo 4.jpg') center/cover no-repeat fixed;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--charcoal);
+    }
+
+    /* Top Bar with 3 Demo Views in the Top-Right Corner */
+    .login-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 5%;
+      background: rgba(30, 39, 46, 0.72);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+    }
+
+    .topbar-brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .topbar-brand h1 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .topbar-brand span {
+      font-size: 0.78rem;
+      color: #ced6e0;
+      display: block;
+    }
+
+    /* Top-Right 3 Demo Views Pill Bar */
+    .demo-views-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .demo-views-label {
+      color: #d2dae2;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .view-switch-btn {
+      border: none;
+      padding: 7px 15px;
+      border-radius: 22px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      background: transparent;
+      color: var(--white);
+    }
+
+    .view-switch-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .view-switch-btn.active-view {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.35);
+    }
+
+    /* Center Login Card */
+    .login-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.96);
+      width: 100%;
+      max-width: 470px;
+      border-radius: 22px;
+      padding: 32px 30px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .campus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff0f0;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card-header h2 {
+      font-size: 1.65rem;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .card-header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* College Member vs Outsider Verification Toggle */
+    .member-toggle-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .member-type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .member-option {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+      background: #f8f9fa;
+      transition: all 0.2s;
+      text-align: left;
+    }
+
+    .member-option.selected {
+      border-color: var(--primary);
+      background: #fff5f5;
+    }
+
+    .member-option .m-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+    }
+
+    .member-option.selected .m-top i {
+      color: var(--primary);
+    }
+
+    .member-option small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .verification-banner {
+      background: #e8fbf0;
+      border: 1px solid #b8f2d0;
+      color: #1eae58;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verification-banner.outsider-mode {
+      background: #fff8e7;
+      border-color: #ffe4a3;
+      color: #c77700;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-submit-login {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 11px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(255, 107, 107, 0.32);
+      transition: background 0.2s;
+      margin-top: 6px;
+    }
+
+    .btn-submit-login:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Quick Demo Autofill Box */
+    .demo-credentials-box {
+      margin-top: 18px;
+      background: #f8f9fa;
+      border: 1px dashed #ced6e0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: #57606f;
+    }
+
+    .demo-credentials-box strong {
+      color: var(--charcoal);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .demo-chip-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .demo-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .login-footer {
+      text-align: center;
+      padding: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 720px) {
+      .login-topbar {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .demo-views-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="login-topbar">
+    <div class="topbar-brand">
+      <img src="Canteen/logo.jpg" alt="Bytes and bites Logo">
+      <div>
+        <h1>Bytes and bites</h1>
+        <span>RIT Chennai Canteen Food Ordering Ecosystem</span>
+      </div>
+    </div>
+
+    <!-- Three Demo Views in Top-Right Corner -->
+    <div class="demo-views-bar" title="Quick Switch Demo Views">
+      <span class="demo-views-label">Demo Views:</span>
+      <button type="button" class="view-switch-btn active-view" onclick="switchDemoView('user')">
+        <i class="fas fa-user-graduate"></i> User
+      </button>
+      <button type="button" class="view-switch-btn" onclick="switchDemoView('admin')">
+        <i class="fas fa-user-shield"></i> Admin
+      </button>
+      <button type="button" class="view-switch-btn" onclick="switchDemoView('hotel')">
+        <i class="fas fa-utensils"></i> Hotel
+      </button>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <div class="login-card">
+      <div class="card-header">
+        <div class="campus-pill"><i class="fas fa-shield-check"></i> RIT Canteen Access Portal</div>
+        <h2>Welcome to Bytes &amp; Bites</h2>
+        <p>Verify your campus membership or sign in to continue</p>
+      </div>
+
+      <span class="member-toggle-label">Step 1: Are you a College Member or an Outsider?</span>
+      <div class="member-type-grid">
+        <div class="member-option selected" id="opt-college" onclick="selectMemberType('college')">
+          <div class="m-top"><i class="fas fa-graduation-cap"></i> College Member</div>
+          <small>Verified @cce.ritchennai.edu.in mail ID</small>
+        </div>
+        <div class="member-option" id="opt-outsider" onclick="selectMemberType('outsider')">
+          <div class="m-top"><i class="fas fa-user-tag"></i> Outsider / Guest</div>
+          <small>Campus visitor or external guest access</small>
+        </div>
+      </div>
+
+      <div class="verification-banner" id="verification-banner">
+        <i class="fas fa-check-circle"></i>
+        <span>College Verification Active: Requires valid <strong>@cce.ritchennai.edu.in</strong> email ID.</span>
+      </div>
+
+      <form id="portal-login-form" onsubmit="handlePortalLogin(event)">
+        <div class="form-group">
+          <label id="email-field-label">Verified College Mail ID</label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="email" value="balaji.240014@cce.ritchennai.edu.in" placeholder="balaji.240014@cce.ritchennai.edu.in" required>
+          </div>
+        </div>
+
+        <div class="form-group" id="password-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" value="codecrusaders" placeholder="Enter your password">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit-login" id="submit-btn">
+          <i class="fas fa-sign-in-alt"></i> Verify &amp; Enter Main Website
+        </button>
+      </form>
+
+      <div class="demo-credentials-box">
+        <strong><i class="fas fa-bolt" style="color:#ff6b6b;"></i> One-Click Demo Accounts (Fill &amp; Login):</strong>
+        <div class="demo-chips">
+          <button type="button" class="demo-chip-btn" onclick="fillDemo('college', 'balaji.240014@cce.ritchennai.edu.in', 'codecrusaders')">
+            <i class="fas fa-user-graduate"></i> RIT Student (Balaji)
+          </button>
+          <button type="button" class="demo-chip-btn" onclick="fillDemo('outsider', 'guest.visitor@gmail.com', '')">
+            <i class="fas fa-walking"></i> Outsider / Guest
+          </button>
+          <button type="button" class="demo-chip-btn" onclick="fillDemo('admin', 'admin@bytesandbites.com', 'admin123')">
+            <i class="fas fa-user-shield"></i> Admin Login
+          </button>
+          <button type="button" class="demo-chip-btn" onclick="fillDemo('hotel', 'catina@bytesandbites.com', 'hotel123')">
+            <i class="fas fa-fire-burner"></i> Catina de Naples (Hotel)
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="login-footer">
+    &copy; 2026 Bytes and bites &bull; Rajalakshmi Institute of Technology (RIT) Canteen
+  </footer>
+
+  <script>
+    let currentMemberType = 'college';
+
+    function selectMemberType(type) {
+      currentMemberType = type;
+      const optCollege = document.getElementById('opt-college');
+      const optOutsider = document.getElementById('opt-outsider');
+      const banner = document.getElementById('verification-banner');
+      const emailLabel = document.getElementById('email-field-label');
+      const emailInput = document.getElementById('email');
+      const passInput = document.getElementById('password');
+
+      if (type === 'college') {
+        optCollege.classList.add('selected');
+        optOutsider.classList.remove('selected');
+        banner.classList.remove('outsider-mode');
+        banner.innerHTML = '<i class="fas fa-check-circle"></i><span>College Verification Active: Requires valid <strong>@cce.ritchennai.edu.in</strong> email ID.</span>';
+        emailLabel.textContent = 'Verified College Mail ID';
+        emailInput.value = 'balaji.240014@cce.ritchennai.edu.in';
+        passInput.value = 'codecrusaders';
+      } else {
+        optOutsider.classList.add('selected');
+        optCollege.classList.remove('selected');
+        banner.classList.add('outsider-mode');
+        banner.innerHTML = '<i class="fas fa-info-circle"></i><span>Outsider / Guest Mode: Enter any personal email ID for visitor food court access.</span>';
+        emailLabel.textContent = 'Visitor / Outsider Email ID';
+        emailInput.value = 'guest.visitor@gmail.com';
+        passInput.value = '';
+      }
+    }
+
+    function fillDemo(type, email, pass) {
+      if (type === 'college' || type === 'outsider') {
+        selectMemberType(type);
+      } else {
+        currentMemberType = 'college';
+      }
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = pass;
+    }
+
+    function handlePortalLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      let expectedRole = 'user';
+      if (email === 'admin@bytesandbites.com') expectedRole = 'admin';
+      if (email === 'catina@bytesandbites.com' || email === 'aaharam@bytesandbites.com' || email === 'pacific@bytesandbites.com') {
+        expectedRole = 'hotel';
+      }
+      checkLogin(expectedRole, 'email', 'password', currentMemberType);
+    }
+  </script>
+</body>
+</html>

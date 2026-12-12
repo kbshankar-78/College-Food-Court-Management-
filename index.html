@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bytes and bites - RIT Canteen Food Ordering & Reviews</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="login.js"></script>
+  <script src="search.js"></script>
+  <script src="cart.js"></script>
+</head>
+<body>
+<script>
+if (!checkLoginStatus()) {
+  window.location.href = "login.html";
+}
+</script>
+  <header>
+    <div class="logo" onclick="window.location.href='index.html'">
+      <img src="Canteen/logo.jpg" alt="Bytes and bites Logo">
+      <h1>Bytes and bites</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#top-rated-section">Top Rated</a></li>
+        <li><a href="#featured-section">Restaurants</a></li>
+        <li>
+          <button class="cart-nav-btn" onclick="openCartDrawer()">
+            <i class="fas fa-shopping-cart"></i> Cart <span class="cart-badge">0</span>
+          </button>
+        </li>
+                <li>
+          <div class="demo-views-nav" title="Switch Demo View">
+            <button type="button" class="active-demo-pill" onclick="switchDemoView('user')"><i class="fas fa-user-graduate"></i> User</button>
+            <button type="button" onclick="switchDemoView('admin')"><i class="fas fa-user-shield"></i> Admin</button>
+            <button type="button" onclick="switchDemoView('hotel')"><i class="fas fa-utensils"></i> Hotel</button>
+          </div>
+        </li>
+        <li class="profile-menu-wrapper">
+          <button type="button" class="chrome-profile-btn" onclick="toggleProfilePopover(event)" title="Account, Student Offers & Orders">
+            <i class="fas fa-user"></i>
+            <span class="status-dot" id="profile-status-dot"></span>
+          </button>
+          <div class="profile-popover" id="chrome-profile-popover"></div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-campus-badge">
+        <i class="fas fa-utensils"></i> RIT Campus Food Court &bull; Online Pre-Order
+      </div>
+      <h2>Discover &amp; Rate Amazing Food</h2>
+      <div class="hero-accent-bar"></div>
+      <p>Find the best dishes at your favorite canteen counters, pay online seamlessly, and skip the queue</p>
+      <div class="search-wrapper">
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search for restaurants or dishes..." autocomplete="off">
+          <button id="search-button" type="button"><i class="fas fa-search"></i></button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-stores" id="featured-section">
+    <div class="section-header-formal">
+      <h2>Featured Restaurants</h2>
+      <div class="underline"></div>
+      <p>Select a canteen counter below to browse live menus and place an instant online order</p>
+    </div>
+
+    <div class="store-grid">
+      
+      <a href="Catina de Naples.html" class="store-card">
+        <div class="store-image">
+          <img src="ish photography/Catina de Naples.png" alt="Catina de Naples">
+          <span class="store-status-pill"><span class="dot"></span> Open &bull; 9:00 AM – 3:00 PM</span>
+          <div class="store-overlay">
+            <span>View Menu &amp; Order</span>
+          </div>
+        </div>
+        <div class="store-info">
+          <div class="store-title-row">
+            <h3>Catina de Naples</h3>
+            <span class="store-rating-badge">4.3 ★</span>
+          </div>
+          <div class="store-rating">
+            <div class="stars">★★★★<span class="empty-star">☆</span></div>
+            <span class="rating-text">(205 student reviews)</span>
+          </div>
+          <p>Savory pastas, flavorful noodles, and crispy fries. Perfect for comfort food lovers craving hearty classics with a modern twist.</p>
+          <div class="store-card-footer">
+            <span><i class="fas fa-map-marker-alt"></i> Main Canteen Block</span>
+            <span class="store-card-cta">Explore Menu <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="Aaharam indian deli.html" class="store-card">
+        <div class="store-image">
+          <img src="ish photography/Aharam indian delicacy.jpg" alt="Aaharam indian deli">
+          <span class="store-status-pill"><span class="dot"></span> Open &bull; 9:00 AM – 3:00 PM</span>
+          <div class="store-overlay">
+            <span>View Menu &amp; Order</span>
+          </div>
+        </div>
+        <div class="store-info">
+          <div class="store-title-row">
+            <h3>Aaharam indian deli</h3>
+            <span class="store-rating-badge">4.8 ★</span>
+          </div>
+          <div class="store-rating">
+            <div class="stars">★★★★★</div>
+            <span class="rating-text">(187 student reviews)</span>
+          </div>
+          <p>Zesty chatpati idlis, homestyle sambar rice, and flaky golden parottas served fresh in a vibrant, casual setting.</p>
+          <div class="store-card-footer">
+            <span><i class="fas fa-map-marker-alt"></i> Main Canteen Block</span>
+            <span class="store-card-cta">Explore Menu <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="The pacific Cafe.html" class="store-card">
+        <div class="store-image">
+          <img src="ish photography/The Pacific Cafe.jpg" alt="The pacific Cafe">
+          <span class="store-status-pill"><span class="dot"></span> Open &bull; 9:00 AM – 3:00 PM</span>
+          <div class="store-overlay">
+            <span>View Menu &amp; Order</span>
+          </div>
+        </div>
+        <div class="store-info">
+          <div class="store-title-row">
+            <h3>The pacific Cafe</h3>
+            <span class="store-rating-badge">4.2 ★</span>
+          </div>
+          <div class="store-rating">
+            <div class="stars">★★★★<span class="empty-star">☆</span></div>
+            <span class="rating-text">(142 student reviews)</span>
+          </div>
+          <p>Relaxing campus cafe atmosphere with chilled specialty coffees, refreshing milk beverages, and freshly baked puffs.</p>
+          <div class="store-card-footer">
+            <span><i class="fas fa-map-marker-alt"></i> Main Canteen Block</span>
+            <span class="store-card-cta">Explore Menu <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+      
+    </div>
+  </section>
+
+  <section class="top-rated" id="top-rated-section">
+    <h2>Top Rated Dishes</h2>
+    <div class="dish-carousel">
+      
+      <div class="dish-card">
+        <img src="Canteen/Catina de Naples/Egg Pasta.jpeg" alt="Egg pasta">
+        <h3>Egg pasta</h3>
+        <p>Catina de Naples</p>
+        <div class="dish-rating">★★★★★</div>
+      </div>
+      
+      <div class="dish-card">
+        <img src="Canteen/Catina de Naples/French Fries.jpeg" alt="French Fries">
+        <h3>French Fries</h3>
+        <p>Catina de Naples</p>
+        <div class="dish-rating">★★★★★</div>
+      </div>
+      
+      <div class="dish-card">
+        <img src="Canteen/Aharam indian deli/Chapati.jpeg" alt="Chappati">
+        <h3>Chappati</h3>
+        <p>Aaharam indian deli</p>
+        <div class="dish-rating">★★★★★</div>
+      </div>
+      
+      <div class="dish-card">
+        <img src="Canteen/Aharam indian deli/Idly.jpeg" alt="Idly">
+        <h3>Idly</h3>
+        <p>Aaharam indian deli</p>
+        <div class="dish-rating">★★★★★</div>
+      </div>
+      
+      <div class="dish-card">
+        <img src="Canteen/Aharam indian deli/Sambar Rice.jpg" alt="Sambar Rice">
+        <h3>Sambar Rice</h3>
+        <p>Aaharam indian deli</p>
+        <div class="dish-rating">★★★★★</div>
+      </div>
+      
+      <div class="dish-card">
+        <img src="Canteen/The Pacific Cafe/Egg Puff.jpg" alt="Egg Puff">
+        <h3>Egg Puff</h3>
+        <p>The Pacific Cafe</p>
+        <div class="dish-rating">★★★★★</div>
+      </div>
+      
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="Canteen/logo.jpg" alt="Bytes and bites Logo">
+        <p>Bytes and bites</p>
+        <small>RIT Canteen Digital Ordering</small>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#top-rated-section">Top Rated</a></li>
+          <li><a href="#featured-section">Restaurants</a></li>
+          <li><a href="admin/login.html">Admin Portal</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Subscribe for the latest Bytes and bites</p>
+        <form onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="email" placeholder="Your email address">
+          <button type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2026 Bytes and bites &bull; RIT Canteen. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

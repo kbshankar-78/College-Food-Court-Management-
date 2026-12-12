@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Bytes and bites</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e272e 0%, #2f3542 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .admin-login-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .brand { text-align: center; margin-bottom: 24px; }
+    .brand-icon {
+      width: 58px; height: 58px; background: #fff0f0; color: #ff6b6b;
+      border-radius: 14px; display: inline-flex; align-items: center;
+      justify-content: center; font-size: 1.6rem; margin-bottom: 10px;
+    }
+    .brand h1 { font-size: 1.5rem; color: #2f3542; }
+    .brand p { font-size: 0.88rem; color: #747d8c; margin-top: 4px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: #2f3542; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%; padding: 11px 14px; border: 1.5px solid #dfe4ea;
+      border-radius: 10px; font-size: 0.95rem; outline: none;
+    }
+    .form-group input:focus { border-color: #ff6b6b; }
+    .btn-admin-submit {
+      width: 100%; padding: 12px; background: #ff6b6b; color: #fff;
+      border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; margin-top: 6px; transition: background 0.2s;
+    }
+    .btn-admin-submit:hover { background: #ee5253; }
+    .demo-hint {
+      margin-top: 18px; background: #f8f9fa; border: 1px dashed #ced6e0;
+      padding: 12px; border-radius: 10px; font-size: 0.82rem; color: #57606f;
+    }
+    .back-link {
+      display: block; text-align: center; margin-top: 16px;
+      font-size: 0.88rem; color: #747d8c; text-decoration: none;
+    }
+    .back-link:hover { color: #ff6b6b; }
+  </style>
+</head>
+<body>
+  <div class="admin-login-box">
+    <div class="brand">
+      <div class="brand-icon"><i class="fas fa-user-shield"></i></div>
+      <h1>Canteen Admin Portal</h1>
+      <p>Bytes and bites Management Console</p>
+    </div>
+
+    <form id="admin-login-form">
+      <div class="form-group">
+        <label>Admin Email</label>
+        <input type="email" id="admin-email" value="admin@bytesandbites.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="admin-password" value="admin123" required>
+      </div>
+      <button type="submit" class="btn-admin-submit">Sign In to Dashboard</button>
+    </form>
+
+    <div class="demo-hint">
+      <strong>Demo Admin Credentials:</strong><br>
+      Email: <code>admin@bytesandbites.com</code><br>
+      Password: <code>admin123</code>
+    </div>
+
+    <a href="../index.html" class="back-link">&larr; Back to Main Website</a>
+  </div>
+
+  <script>
+    document.getElementById('admin-login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim().toLowerCase();
+      const password = document.getElementById('admin-password').value;
+
+      try {
+        const res = await fetch('../api/login.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, role: 'admin' })
+        });
+        const data = await res.json();
+        if (data.success) {
+          localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('userRole', 'admin');
+          localStorage.setItem('userEmail', email);
+          window.location.href = 'dashboard.html';
+          return;
+        } else if (data.db_connected !== false) {
+          alert(data.message);
+          return;
+        }
+      } catch (err) {}
+
+      if (email === 'admin@bytesandbites.com' && password === 'admin123') {
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('userRole', 'admin');
+        localStorage.setItem('userEmail', email);
+        window.location.href = 'dashboard.html';
+      } else {
+        alert('Invalid admin credentials.');
+      }
+    });
+  </script>
+</body>
+</html>
