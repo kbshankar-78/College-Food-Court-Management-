@@ -1,40 +1,26 @@
-# 🍔 Bytes & Bites
+# 🍔 Food Court Management
 
-### RIT Canteen & Campus Food Court Management System
+### RIT Campus Food Court Management System
 
-\<p align="center">
-&#x20; \<img src="Canteen/logo.jpg" alt="Bytes & Bites Logo" width="140">
-\</p>
+## 🚀 Live Demo
+     -Link: [https://kbshankar-78.github.io/College-Food-Court-Management-/]
+     
 
-\<p align="center">
-&#x20; \<b>Smart Ordering. Faster Pickup. Better Campus Food Experience.\</b>
-\</p>
+| Role            | Demo Email                   |
+| --------------- | ---------------------------- |
+| Student         | `arjun.24@ritchennai.edu.in` |
+| Catina Kitchen  | `catina@ritcanteen.in`       |
+| Aaharam Kitchen | `aaharam@ritcanteen.in`      |
+| Admin           | `admin@ritcanteen.in`        |
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/version-2.0.0-orange.svg](https://img.shields.io/badge/version-2.0.0-orange.svg)" alt="Version">
-&#x20; \<img src="[https://img.shields.io/badge/license-MIT-blue.svg](https://img.shields.io/badge/license-MIT-blue.svg)" alt="License">
-&#x20; \<img src="[https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?logo=html5\&logoColor=white)" alt="HTML5">
-&#x20; \<img src="[https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?logo=css3\&logoColor=white)" alt="CSS3">
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript\&logoColor=black)" alt="JavaScript">
-&#x20; \<img src="[https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white](https://img.shields.io/badge/PHP-777BB4?logo=php\&logoColor=white)" alt="PHP">
-&#x20; \<img src="[https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white](https://img.shields.io/badge/MySQL-4479A1?logo=mysql\&logoColor=white)" alt="MySQL">
-\</p>
-
-\<p align="center">
-&#x20; \<a href="[https://kbshankar-78.github.io/College-Food-Court-Management-/](https://kbshankar-78.github.io/College-Food-Court-Management-/)">
-&#x20;   🌐 Live Demo
-&#x20; \</a>
-&#x20; •
-&#x20; \<a href="[https://github.com/kbshankar-78/College-Food-Court-Management-](https://github.com/kbshankar-78/College-Food-Court-Management-)">
-&#x20;   💻 Source Code
-&#x20; \</a>
-\</p>
+> **Note:** GitHub Pages hosts the static front end. PHP and MySQL backend functionality requires a PHP-enabled server and a configured database.
 
 ---
 
+
 ## 📌 About the Project
 
-**Bytes & Bites** is a unified campus food court management and Quick Pickup platform developed for **RIT Chennai**.
+**Bytes & Bites** is a unified campus food court management and developed for **RIT Chennai** in Freshathon (Hackathon).
 
 The system connects students, partner restaurant kitchens, and food court administrators through a single digital platform.
 
@@ -43,6 +29,7 @@ It aims to simplify campus food ordering by reducing counter queues, improving k
 Instead of waiting in long queues during busy college hours, students can explore menus, place orders, and track their food preparation status.
 
 The platform also provides dedicated dashboards for restaurant partners and administrators to manage orders, menu availability, payments, and daily settlements.
+
 
 ### 🎯 Project Objectives
 
@@ -79,18 +66,16 @@ Dedicated dashboard for partner restaurants.
 - Mark dishes as Available or Sold Out.
 - Manage restaurant-specific orders.
 
-### 🛡️ 3. Quick Pickup Admin Portal
+### 🛡️ 3.Admin Portal
 
 Centralized administration dashboard for food court operations.
 
 - Monitor overall order activity.
 - View gross transaction volume.
-- Track platform commission.
 - Manage partner restaurants.
 - View restaurant onboarding requests.
 - Approve partner onboarding requests.
 - Maintain settlement and payout records.
-- Generate daily restaurant settlement batches at **11:00 PM IST**.
 - Maintain financial audit logs.
 
 ### 🔐 4. Unified Login System
@@ -141,26 +126,6 @@ The platform showcases multiple food outlets within the RIT campus.
 
 ---
 
-## 🚀 Live Demo
-
-Experience the front-end application:
-
-\<p align="center">   \<a href="[https://kbshankar-78.github.io/College-Food-Court-Management-/](https://kbshankar-78.github.io/College-Food-Court-Management-/)">     \<img src="[https://img.shields.io/badge/OPEN%20LIVE%20DEMO-FF6B35?style=for-the-badge&logo=googlechrome&logoColor=white](https://img.shields.io/badge/OPEN%20LIVE%20DEMO-FF6B35?style=for-the-badge\&logo=googlechrome\&logoColor=white)" alt="Open Live Demo">   \</a> \</p>
-
-**Demo Login Credentials**
-
-The interactive demo supports role-based email patterns. Any password works in demo mode, according to the project configuration.
-
-| Role            | Demo Email                   |
-| --------------- | ---------------------------- |
-| Student         | `arjun.24@ritchennai.edu.in` |
-| Catina Kitchen  | `catina@ritcanteen.in`       |
-| Aaharam Kitchen | `aaharam@ritcanteen.in`      |
-| Admin           | `admin@ritcanteen.in`        |
-
-> **Note:** GitHub Pages hosts the static front end. PHP and MySQL backend functionality requires a PHP-enabled server and a configured database.
-
----
 
 ## 💻 Installation & Setup
 
@@ -383,6 +348,7 @@ git push origin feature/your-feature-name
 
 - GitHub: [@kbshankar-78](https://github.com/kbshankar-78)
 - Project Repository: [College-Food-Court-Management-](https://github.com/kbshankar-78/College-Food-Court-Management-)
+- Email id : [kbalajishankar2@gmail.com]
 
 ---
 
@@ -397,19 +363,3 @@ Special acknowledgements to the featured campus outlets:
 - The Pacific Cafe
 
 ---
-
-## 📜 License
-
-This project is distributed under the **MIT License**.
-
-See the [LICENSE](LICENSE) file for more information.
-
----
-
-\<p align="center">
-&#x20; \<b>🍔 Bytes & Bites\</b>
-&#x20; \<br>
-&#x20; Making Campus Food Ordering Smarter, Faster & Easier.
-&#x20; \<br>\<br>
-&#x20; ⭐ If you like this project, consider giving the repository a star!
-\</p>
