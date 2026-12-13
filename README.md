@@ -3,7 +3,7 @@
 ### RIT Campus Food Court Management System
 
 ## 🚀 Live Demo
-     -Link: [https://kbshankar-78.github.io/College-Food-Court-Management-/]
+       **Link:** https://kbshankar-78.github.io/College-Food-Court-Management-/
      
 
 | Role            | Demo Email                   |
